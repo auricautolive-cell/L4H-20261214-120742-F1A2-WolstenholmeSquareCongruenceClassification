@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-120742-F1A2-WolstenholmeSquareCongruenceClassification",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "e67f3118ddb2a388fb08770fe0470861bdf6ff24ee317045d38b111aa39998d4",
+      "source": {
+        "revision": "4b90ae8012d2af6beacf1443fa90dfca7ba9f7e0",
+        "path": "README.md",
+        "sha256": "3c8acde31ef5416e19bbda147ed4bb1530b99b332163d8887ee28ecd646833e8",
+        "authors": [
+          "Richard J. McIntosh"
+        ],
+        "locator": "Section 4, printed page 385 (PDF page 5), equations (4) and (5) and the conjecture immediately after (5).",
+        "prior_credit": "Richard J. McIntosh posed the classification and established the equivalence for prime squares in Section 4. Charles Babbage established the congruence for odd primes. Jonathan Sondow established the exclusion of all positive even integers. These results cover the prime and prime-square cases and the even exclusions."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every natural number $n\\ge 3$, the congruence\n\n$$\\binom{2n-1}{n-1}\\equiv 1 \\pmod{n^2}$$\n\nholds if and only if $n$ is prime or $n=p^2$ for some prime $p$ satisfying\n\n$$\\binom{2p-1}{p-1}\\equiv 1 \\pmod{p^4}.$$",
+          "title": "McIntosh’s Square-Modulus Binomial Congruence Conjecture",
+          "value": "A closed statement fixes the domain and the two allowed kinds of solutions. It captures the remaining exclusion of other odd composites and admits any counterexample to the proposed classification."
+        },
+        "zh": {
+          "statement": "对每个自然数 $n\\ge 3$，同余式\n\n$$\\binom{2n-1}{n-1}\\equiv 1 \\pmod{n^2}$$\n\n成立，当且仅当 $n$ 是素数，或存在素数 $p$ 使 $n=p^2$，且\n\n$$\\binom{2p-1}{p-1}\\equiv 1 \\pmod{p^4}.$$",
+          "title": "McIntosh 的二项式系数模平方分类猜想",
+          "value": "闭合命题明确固定取值范围和两类允许的解，涵盖对其余奇合数的排除。任何违背该充要条件的整数都可以作为反例。"
+        }
+      }
+    }
+  }
 }
