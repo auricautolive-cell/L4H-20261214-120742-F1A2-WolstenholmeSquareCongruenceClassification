@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "e67f3118ddb2a388fb08770fe0470861bdf6ff24ee317045d38b111aa39998d4",
-      "source": {
-        "revision": "d97d5f4c8dba3efc745896d62d6b08931dccb233",
-        "path": "README.md",
-        "sha256": "6be9af0ad9d911e88be5acc0910b0922ee376f3d187af327e88e8d4dad7a3438",
-        "authors": [
-          "Richard J. McIntosh"
-        ],
-        "locator": "Section 4, printed page 385 (PDF page 5), equations (4) and (5) and the conjecture immediately after (5).",
-        "prior_credit": "Richard J. McIntosh posed the classification and established the equivalence for prime squares in Section 4. Charles Babbage established the congruence for odd primes. Jonathan Sondow established the exclusion of all positive even integers. These results cover the prime and prime-square cases and the even exclusions."
-      },
       "reading": {
         "en": {
           "statement": "For every natural number $n\\ge 3$, the congruence\n\n$$\\binom{2n-1}{n-1}\\equiv 1 \\pmod{n^2}$$\n\nholds if and only if $n$ is prime or $n=p^2$ for some prime $p$ satisfying\n\n$$\\binom{2p-1}{p-1}\\equiv 1 \\pmod{p^4}.$$",
@@ -35,7 +23,43 @@
           "title": "McIntosh 的二项式系数模平方分类猜想",
           "value": "闭合命题明确固定取值范围和两类允许的解，涵盖对其余奇合数的排除。任何违背该充要条件的整数都可以作为反例。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n 等于一和二被排除，n 等于三是首个允许的奇素数。p 等于二和三时，平方及底数两边分别模十六余三、模八十一余十，因此两边均不满足。",
+        "correspondence": {
+          "conclusion": "对每个 n，式（5）成立当且仅当 n 为素数，或 n 为满足式（4）的素数的平方。证明须确立整个双向命题，否证须给出其否定。",
+          "correspondence": "外层全称后接共同下界，双向箭头左边对应式（5），右边的析取分别对应素数和素数平方。平方的三个合取项共同作用于存在见证。",
+          "definitions": "两语题面均使用通常二项式系数、自然数素性和同余。Lean 采用 Nat.choose 与 Nat.ModEq，分别用 n 的平方和 p 的四次幂作模数。",
+          "hypotheses": "外层自然数 n 至少为三。素数 p 仅在平方支路下存在量化，平方等式与底数的四次幂同余都由同一个 p 满足。",
+          "reviewer": "site-review-4OoOLevCdJQuw8ziX6j9QJvtrxWEeSF6ekrkN90GDPA",
+          "scope": "本目标保留原刊猜想的全范围，包括三和所有合数。该分类与 Jones 的模立方逆命题、同刊第 387 页的底数无穷性猜想及模五次幂猜想分别独立。",
+          "source_statement": "Richard J. McIntosh，Acta Arithmetica 71(4)，381–389（1995），第 4 节印本第 385 页、PDF 第 5 页，式（4）、式（5）及其后的整句猜想。DOI 10.4064/aa-71-4-381-389。"
+        },
+        "dependencies": "冻结目标只导入 Mathlib。Babbage 同余、McIntosh 的素数平方等价及 Sondow 的偶数排除属于文献证据。正式目标准入与解答验收取决于题仓固定提交的必需 CI 及同一运行和尝试次数的产物。 冻结管理资料显示当前仍在等待目标准入。",
+        "domains": "n 为自然数且至少为三。平方根 p 由自然数素性保证至少为二。两式的二项式系数下参数均非负，双语文本和 Lean 参数次序一致。",
+        "evidence": {
+          "audit_sha256": "7b4b55053684f9c5f30fdb800a3bd6bd9557ae211161e88efcfe1af6d4acd443",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8d8d303bbf54aac5308c69765907c55eb731df2db99f0d455ef7739ce0317c45"
+        },
+        "nonvacuity": "奇素数三通过式（5），四是达域内的失败例，16843 的平方是通过式（5）的已知合数。见证也显示此题允许合数解。",
+        "preparer": "site-publication-d97d5f4c8dba3efc745896d62d6b08931dccb233",
+        "reviewer": "site-review-4OoOLevCdJQuw8ziX6j9QJvtrxWEeSF6ekrkN90GDPA",
+        "source_sha256": "6be9af0ad9d911e88be5acc0910b0922ee376f3d187af327e88e8d4dad7a3438",
+        "target_digest": "e67f3118ddb2a388fb08770fe0470861bdf6ff24ee317045d38b111aa39998d4"
+      },
+      "source": {
+        "authors": [
+          "Richard J. McIntosh"
+        ],
+        "locator": "Section 4, printed page 385 (PDF page 5), equations (4) and (5) and the conjecture immediately after (5).",
+        "path": "README.md",
+        "prior_credit": "Richard J. McIntosh posed the classification and established the equivalence for prime squares in Section 4. Charles Babbage established the congruence for odd primes. Jonathan Sondow established the exclusion of all positive even integers. These results cover the prime and prime-square cases and the even exclusions.",
+        "revision": "d97d5f4c8dba3efc745896d62d6b08931dccb233",
+        "sha256": "6be9af0ad9d911e88be5acc0910b0922ee376f3d187af327e88e8d4dad7a3438"
+      },
+      "state": "ready",
+      "target_digest": "e67f3118ddb2a388fb08770fe0470861bdf6ff24ee317045d38b111aa39998d4"
     }
   }
 }
