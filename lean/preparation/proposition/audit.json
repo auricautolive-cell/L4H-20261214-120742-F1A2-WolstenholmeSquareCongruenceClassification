@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "若省略门槛，n 等于一时模一同余成立而分类失败，n 等于二时素数支成立而二项式系数模四余三。n 等于三时两边都成立。",
+      "clause": "domain-of-the-universally-quantified-natural",
+      "conclusion": "每个达到门槛的输入都要满足整个充要关系。这个范围同时约束从式（5）推出分类与从分类推出式（5）。",
+      "definitions": "自然数与原文不小于三的整数一一对应。三是允许的最小值，箭头把这一界限写成对两向命题共同生效的前件。",
+      "dependencies": "门槛保证两个涉及 n 的自然数减法与通常整数减法相同，且 n 的平方为正。与 p 有关的减法另由该分支的素性保证。",
+      "hypotheses": "唯一的外层假设是三不大于 n。两个题面都未加奇性、素性或任何上界。偶数和奇合数都照常进入待判范围。",
+      "nonvacuity": "允许的最小值三已给出实在输入，三以外亦无上界。门槛内的四是合数，其两边均失败，说明假设不会预先选定分类的一边。",
+      "quantifiers": "外层全称变量 n 取 Lean 自然数，门槛之后的整个双向命题逐个适用于 n。平方支路的存在变量 p 位于这层全称量化内部。",
+      "scope_and_credit": "McIntosh 在印本第 385 页猜想句中明确写出 n 至少为三。同节第 387 页的素数无穷性提问另有对象和量词。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 等于三时二项式系数为十，模九余一。n 等于四时二项式系数为三十五，模十六余三。边界含满足和不满足的输入。",
+      "clause": "square-modulus-congruence-in-the-classification",
+      "conclusion": "左侧断言该二项式系数模 n 的平方与一同余。该项是分类所刻画的条件，也是从两种候选分支可推出的结论。",
+      "definitions": "Nat.ModEq 依次取模数、被比较的数和余数代表。Nat.choose 的上参数是二倍 n 减一，下参数是 n 减一，与印本的排列一致。",
+      "dependencies": "Lean 直接使用 Mathlib 的自然数二项式系数与同余。此处无需将中心二项式系数除二，也无需在模偶数时消去二。",
+      "hypotheses": "n 至少为三使两个参数的减法无截断，下参数也不超过上参数。模数 n 的平方大于一，因此右端确为标准余数一。",
+      "nonvacuity": "n 等于九时二项式系数模八十一余十，模数为实质条件。n 等于三时模九成立而模二十七失败，进一步区分了两个模数。",
+      "quantifiers": "式（5）仅含外层已绑定的 n。每次应用双向命题时，模数和二项式的两个参数取同一个输入。",
+      "scope_and_credit": "左侧逐项对应 McIntosh 印本第 385 页式（5）。第 384 页式（3）仅取模 n，第 381 页 Jones 的逆命题使用模 n 的立方。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 等于三时两边为真，n 等于四时两边为假。两个例子都符合充要关系，且显示同余失败本身不能构成反例。",
+      "clause": "biconditional-between-congruence-and-classification",
+      "conclusion": "证明须给出每个 n 的两个蕴含。否证须推出整个闭合命题的否定，可由达标 n 使两侧真值不同来取得。已知充分性后，尚需排除左真右假的情形。",
+      "definitions": "Lean 的双向箭头同时包含两个蕴含。右侧析取允许素数或满足全部平方条件的见证，存在量词后连续三个合取项。",
+      "dependencies": "本文件定义一个 Prop，不调用证明任何一个方向的定理。Babbage 的素数同余和式（4）与式（5）的素数平方等价共同给出充分性。",
+      "hypotheses": "双向关系沿用 n 至少为三的统一前提。素数支无需方程或额外同余，平方支要求素性、平方等式和四次幂同余同时成立。",
+      "nonvacuity": "已知的 16843 的平方为合数，却在允许的平方分支内且满足式（5）。要反驳分类，应给出通过式（5）而落在两支之外的输入。",
+      "quantifiers": "对每个达标的 n 比较两个命题的真值。右项的存在见证只属于平方支路，并随 n 取值，不能挪到全称量词之外。",
+      "scope_and_credit": "McIntosh 提出全域充要分类。Sondow 的偶数排除仍只覆盖必要性的一族，有限搜索也只覆盖其所声明的范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "奇素数三满足式（5）且未被排除。素数二若纳入则会破坏这一蕴含，因为其二项式系数三模四余三。",
+      "clause": "prime-input-as-the-first-disjunct",
+      "conclusion": "Babbage 同余说明任何满足此支的 n 都通过式（5）。对通过式（5）的任意 n，必要性仍允许右侧的平方支。",
+      "definitions": "Nat.Prime n 表示自然数 n 是素数，对应英语 is prime 和中文是素数。Lean 此处未计算素因子或引入素数判别的替代定义。",
+      "dependencies": "Sondow 定理 4 的逆否形式给出该蕴含。第 3 节证明中用 Vandermonde 恒等式得到模平方的二倍同余，再利用素数是奇数。",
+      "hypotheses": "这个分支共享外层下界三，故 n 自动是奇素数。任何更高下界都会误排三，模四次幂的条件仅随平方见证出现。",
+      "nonvacuity": "三和五都可进入素数分支。五的二项式系数一百二十六模二十五余一，模六百二十五却不余一，展示这一支不要求式（4）。",
+      "quantifiers": "Nat.Prime 作用于外层 n。只要 n 是达到门槛的素数，析取的第一支便成立，完全无需在该支指定一个 p。",
+      "scope_and_credit": "该分支的同余归 Charles Babbage，McIntosh 印本第 381 页明确归功。Sondow 重证并给出偶数排除，两项都是分类的部分结果。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p 等于二对应 n 等于四，p 等于三对应 n 等于九。它们都是定义允许检查的候选，但其各自的第四次幂同余均失败。",
+      "clause": "existential-prime-base-for-the-square",
+      "conclusion": "作为分类的右项，若存在满足全部三项的 p，n 就属于第二支。在必要性方向，合格的非素数输入必须给出这样的见证。",
+      "definitions": "n 等于 p 的二次幂把候选限定为素数的平方。结合 Nat.Prime p，普通完全平方数和素数高次幂均不因形状自动进入此支。",
+      "dependencies": "代入 n 等于 p 的平方后，左边的模数 n 的平方就是 p 的四次幂。二项式系数的参数仍分别由 n 和 p 生成，需要数论关系将两者联系。",
+      "hypotheses": "素性和等式均属存在见证的约束，且都受外层 n 至少为三统领。Lean 另接的第四次幂同余是同一见证的第三个合取项。",
+      "nonvacuity": "p 等于 16843 通过四次幂同余，其平方给出一个确实可用的合数见证。四只是候选素数平方，展示了三个合取项缺一不可。",
+      "quantifiers": "p 是右侧第二支的存在量化自然数。n 是外层给定的值，同一个 p 必须同时满足素性、等式和随后的同余。",
+      "scope_and_credit": "McIntosh 第 385 页用式（1）、式（2）建立素数平方处的等价。该局部结果解决全部素数平方的判定，尚未排除一般其他奇合数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p 为二、三、五、七时，式（4）的余数依次为三、十、一百二十六和一千七百一十六。相应素数平方在同一模数下分别得到相同余数。",
+      "clause": "fourth-power-congruence-for-the-square-base",
+      "conclusion": "此项要求候选素数平方的底数是满足式（4）的素数。由 n 等于 p 的平方和素数平方等价，底数通过此项正好对应平方通过式（5）。",
+      "definitions": "Nat.ModEq 的模数是 p 的四次幂，Nat.choose 的上、下参数分别是二倍 p 减一和 p 减一，右端是固定的自然数一。",
+      "dependencies": "式（1）用于 p 的平方后给出修正二项式模 p 的四次幂余一，式（2）将其与普通二项式的底数因子相乘。两个最小素数也经直接算例复核。",
+      "hypotheses": "这个测试以素数 p 为底。自然数素性已保证 p 至少为二，因此减一无截断且模数为正，原刊式（4）没有额外素数下界。",
+      "nonvacuity": "对 16843 和 2124679 分别复算模五次幂的余数，减一后恰为 p 的四次幂乘 3323 和 1624374。两底数都通过四次幂测试。",
+      "quantifiers": "该同余中的 p 指向右侧存在量词绑定的平方根。它不要求对全体素数成立，也不对所有输入 n 另施加同余。",
+      "scope_and_credit": "式（4）按 McIntosh 命名描述 Wolstenholme 素数。固定 Formal Conjectures 文件的素数个例和无穷性声明均只涉及底数，前者为个例，后者保留 sorry。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8d8d303bbf54aac5308c69765907c55eb731df2db99f0d455ef7739ce0317c45",
+  "repository": "lean4human/L4H-20261214-120742-F1A2-WolstenholmeSquareCongruenceClassification",
+  "reviewer_operation": "site-review-4OoOLevCdJQuw8ziX6j9QJvtrxWEeSF6ekrkN90GDPA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "本席核读修订 3。管理详情同为修订 3，永久题号为 L4H-20261214-120742-F1A2-WolstenholmeSquareCongruenceClassification。稿件和目标 URL 均固定在 d97d5f4c8dba3efc745896d62d6b08931dccb233，Target.lean 的 SHA-256 实算与审核坐标相同。管理回读的 Lean 表达式逐字等于目标定义体，英文及中文的题名、题面、假设和出处均与冻结稿相符。\n\n根清单的 Formal Conjectures 条目取自提交 9bc65daced6ad17f08f3fada894af359ce75c38b，其开放声明问 Wolstenholme 素数是否无限。原始核读登记把第 385 页的模平方分类另列为独立子问。本席从 DOI 对应期刊原件直接核对本子问。Acta Arithmetica 71(4)，381–389（1995），第 4 节印本第 385 页、PDF 第 5 页，式（4）为二项式系数 C(2p−1,p−1) 模 p⁴ 余一，式（5）为 C(2n−1,n−1) 模 n² 余一。随后原句为 “We conjecture that n ≥ 3 satisfies (5) if and only if n is a prime or n is the square of a prime satisfying (4).” 同版保存 PDF 的 SHA-256 为 88d84a433dda80182799efa711f3f810947dc0fd30db0069aba08a5f43e738d1。出处、原作者 Richard J. McIntosh、original-conjecture 角色及 open-question 分类均相符。https://doi.org/10.4064/aa-71-4-381-389\n\n独立用指定 KaTeX 0.19.1 渲染冻结原稿两语题面及假设的 18 处公式，每种语言六处题面和三处假设。所有公式均生成 MathML。逐项核对两个陈列式的上下参数、模数指数与同余右端，以及行内的不小于三和素数平方等式。中文版的存在量词和英文的 some 均约束平方根 p，素数支使用外层 n。\n\n充分性两支已知。Babbage 的奇素数同余涵盖三。McIntosh 第 385 页用式（1）、式（2）给出素数平方处的等价。在 n 等于 p 的平方时，式（1）的修正二项式系数模 n² 余一，式（2）的因子分解把普通二项式系数模 p⁴ 化为底数的系数。p 等于二、三时分别直接核得两边同模余三、十。必要性已覆盖整个素数平方分支。Sondow 的 arXiv:1812.07650v1 第 4–5 页定理 4、5 与其中讨论，以及第 3 节证明，分别支持素数、平方例与所有正偶数的排除。其书章出版于 2017 年，固定 arXiv v1 于 2018 年发布。https://arxiv.org/pdf/1812.07650v1#page=4\n\n管理引文中的 OEIS A267824 的 open-as-of 日期 2016-01-27 对应 Felix Fröhlich 当天的合数分类重述，Jonathan Sondow 次日明确指出充分方向已知。Hussein 的 arXiv:1802.01909v1 第 2 节评注 2.2 给出不同且至少为五的两素数的交叉模平方判据，猜想 2.3 重述 McIntosh 分类，猜想 2.4 是可用于部分排除这族的进一步猜想。两条引用的定位和覆盖范围相符。https://oeis.org/A267824/internal\nhttps://arxiv.org/pdf/1802.01909v1#page=4\n\nHughes 的 Zenodo 固定第 3 版定理 1 排除存在素因子 p、移除其全部幂后所得余因子介于二与一百四十的输入。推论 2 用 Booker 等定理 1.1 的结果覆盖底数小于 10¹¹ 的复合素数幂。推论 9–12 载有素数幂模 p⁶ 的稳定关系、平方判据及高次幂排除条件，命题 19 排除 3 的复合幂。表 3 列出的 cofactor_le_140、corollary2 和 passesC_sq_two_iff 分别覆盖有限余因子族、有底数界且依赖外部假设的素数幂，以及 p 至少为五的素数平方。这里核对的是预印本列明的声明范围及书面论证，站内尚无同目标的正式证明回执。https://doi.org/10.5281/zenodo.24739840\nhttps://arxiv.org/pdf/2101.11157v2#page=4\n\nMcIntosh 报告 n 小于 10⁹ 的式（5）唯一合数解为 283686649。Hughes 第 5.2 节、表 2 和命题 45 报告两套程序在 n 不超过 2×10¹³ 的范围内只发现两个模平方合数解 283686649 和 4514260853041，并在该范围内另报告模立方无合数解。该有界搜索载于 Lean 范围之外，本席核读报告并复算两个底数的余数，未重跑全域搜索。两数都是允许的素数平方。Jones 的模 n³ 逆命题另问是否不存在任何合数解，模平方下已知的两个平方也未提供该逆命题的反例。对素数 p 至少为五，平方通过模 n³ 须底数通过模 p⁶，明显强于式（4）。\n\n截至所核固定材料，其余奇合数的必要性尚无覆盖全域的证明，也无可否证整个充要命题的反例。上游固定文件虽标为 Apache 2.0，式（4）的两个数值声明及带 sorry 的无穷性声明均无本题全域结论。管理详情五条引文的角色与范围一致，无完整外部解答可登记为 written-proof 或 prior-solution。本结论是内容准入审核。Lean 的目标准入和将来的证明或否证须由固定题仓提交的必需 CI 与同次运行产物确认。",
+  "source_digest": "6be9af0ad9d911e88be5acc0910b0922ee376f3d187af327e88e8d4dad7a3438",
+  "target_id": "proposition"
+}
