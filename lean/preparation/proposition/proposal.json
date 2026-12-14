@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every natural number $n\\ge 3$",
+      "id": "domain-of-the-universally-quantified-natural",
+      "lean_fragment": "∀ n : ℕ, 3 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\binom{2n-1}{n-1}\\equiv 1 \\pmod{n^2}$$",
+      "id": "square-modulus-congruence-in-the-classification",
+      "lean_fragment": "Nat.ModEq (n ^ 2) (Nat.choose (2 * n - 1) (n - 1)) 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "成立，当且仅当 $n$ 是素数，或存在素数 $p$ 使 $n=p^2$，且",
+      "id": "biconditional-between-congruence-and-classification",
+      "lean_fragment": "(Nat.ModEq (n ^ 2) (Nat.choose (2 * n - 1) (n - 1)) 1 ↔\n    (Nat.Prime n ∨ ∃ p : ℕ, Nat.Prime p ∧ n = p ^ 2 ∧\n      Nat.ModEq (p ^ 4) (Nat.choose (2 * p - 1) (p - 1)) 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$n$ is prime or",
+      "id": "prime-input-as-the-first-disjunct",
+      "lean_fragment": "Nat.Prime n ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "存在素数 $p$ 使 $n=p^2$，且",
+      "id": "existential-prime-base-for-the-square",
+      "lean_fragment": "∃ p : ℕ, Nat.Prime p ∧ n = p ^ 2 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\binom{2p-1}{p-1}\\equiv 1 \\pmod{p^4}.$$",
+      "id": "fourth-power-congruence-for-the-square-base",
+      "lean_fragment": "Nat.ModEq (p ^ 4) (Nat.choose (2 * p - 1) (p - 1)) 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d97d5f4c8dba3efc745896d62d6b08931dccb233",
+  "reading": {
+    "en": {
+      "contribution": "This formulation captures both implications. The unresolved implication, in the sources reviewed, would rule out every other odd composite. A proof would establish the classification over the whole range, and a qualifying counterexample would disprove it.",
+      "credit": "Richard J. McIntosh posed the classification in 1995 and established the prime-square equivalence. Charles Babbage established the odd-prime case. Jonathan Sondow proved the exclusion of every positive even integer, extending work of Trevisan and Weber on the cubic modulus.",
+      "motivation": "Babbage’s congruence holds for odd primes. The squares of primes satisfying the fourth-power congruence also pass the same test. McIntosh asks whether these two families account for all solutions from three onward.",
+      "statement": "For every natural number $n\\ge 3$, the congruence\n\n$$\\binom{2n-1}{n-1}\\equiv 1 \\pmod{n^2}$$\n\nholds if and only if $n$ is prime or $n=p^2$ for some prime $p$ satisfying\n\n$$\\binom{2p-1}{p-1}\\equiv 1 \\pmod{p^4}.$$",
+      "title": "McIntosh’s Square-Modulus Binomial Congruence Conjecture"
+    },
+    "zh": {
+      "contribution": "这条命题固定了完整的双向分类。所核文献中尚待解决的方向需要排除其余所有奇合数。完整证明须覆盖整个取值范围，一个违背分类的合格输入便可否证。",
+      "credit": "Richard J. McIntosh 于 1995 年提出分类猜想，并给出素数平方的等价判据。Charles Babbage 建立了奇素数情形。Jonathan Sondow 在 Trevisan 和 Weber 对立方模数的工作基础上，证明所有正偶数都通不过平方模数的检验。",
+      "motivation": "Babbage 同余覆盖奇素数。满足模四次幂判据的素数，其平方也通过模平方检验。McIntosh 问这两类是否涵盖从三起的全部解。",
+      "statement": "对每个自然数 $n\\ge 3$，同余式\n\n$$\\binom{2n-1}{n-1}\\equiv 1 \\pmod{n^2}$$\n\n成立，当且仅当 $n$ 是素数，或存在素数 $p$ 使 $n=p^2$，且\n\n$$\\binom{2p-1}{p-1}\\equiv 1 \\pmod{p^4}.$$",
+      "title": "McIntosh 的二项式系数模平方分类猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-120742-F1A2-WolstenholmeSquareCongruenceClassification",
+  "review_scope": {
+    "boundary_cases": "n 等于一和二被排除，n 等于三是首个允许的奇素数。p 等于二和三时，平方及底数两边分别模十六余三、模八十一余十，因此两边均不满足。",
+    "correspondence": {
+      "conclusion": "对每个 n，式（5）成立当且仅当 n 为素数，或 n 为满足式（4）的素数的平方。证明须确立整个双向命题，否证须给出其否定。",
+      "correspondence": "外层全称后接共同下界，双向箭头左边对应式（5），右边的析取分别对应素数和素数平方。平方的三个合取项共同作用于存在见证。",
+      "definitions": "两语题面均使用通常二项式系数、自然数素性和同余。Lean 采用 Nat.choose 与 Nat.ModEq，分别用 n 的平方和 p 的四次幂作模数。",
+      "hypotheses": "外层自然数 n 至少为三。素数 p 仅在平方支路下存在量化，平方等式与底数的四次幂同余都由同一个 p 满足。",
+      "reviewer": "site-review-4OoOLevCdJQuw8ziX6j9QJvtrxWEeSF6ekrkN90GDPA",
+      "scope": "本目标保留原刊猜想的全范围，包括三和所有合数。该分类与 Jones 的模立方逆命题、同刊第 387 页的底数无穷性猜想及模五次幂猜想分别独立。",
+      "source_statement": "Richard J. McIntosh，Acta Arithmetica 71(4)，381–389（1995），第 4 节印本第 385 页、PDF 第 5 页，式（4）、式（5）及其后的整句猜想。DOI 10.4064/aa-71-4-381-389。"
+    },
+    "dependencies": "冻结目标只导入 Mathlib。Babbage 同余、McIntosh 的素数平方等价及 Sondow 的偶数排除属于文献证据。正式目标准入与解答验收取决于题仓固定提交的必需 CI 及同一运行和尝试次数的产物。 冻结管理资料显示当前仍在等待目标准入。",
+    "domains": "n 为自然数且至少为三。平方根 p 由自然数素性保证至少为二。两式的二项式系数下参数均非负，双语文本和 Lean 参数次序一致。",
+    "nonvacuity": "奇素数三通过式（5），四是达域内的失败例，16843 的平方是通过式（5）的已知合数。见证也显示此题允许合数解。",
+    "preparer": "site-publication-d97d5f4c8dba3efc745896d62d6b08931dccb233",
+    "reviewer": "site-review-4OoOLevCdJQuw8ziX6j9QJvtrxWEeSF6ekrkN90GDPA",
+    "source_sha256": "6be9af0ad9d911e88be5acc0910b0922ee376f3d187af327e88e8d4dad7a3438",
+    "target_digest": "e67f3118ddb2a388fb08770fe0470861bdf6ff24ee317045d38b111aa39998d4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Richard J. McIntosh"
+    ],
+    "locator": "Section 4, printed page 385 (PDF page 5), equations (4) and (5) and the conjecture immediately after (5).",
+    "path": "README.md",
+    "prior_credit": "Richard J. McIntosh posed the classification and established the equivalence for prime squares in Section 4. Charles Babbage established the congruence for odd primes. Jonathan Sondow established the exclusion of all positive even integers. These results cover the prime and prime-square cases and the even exclusions.",
+    "revision": "d97d5f4c8dba3efc745896d62d6b08931dccb233",
+    "sha256": "6be9af0ad9d911e88be5acc0910b0922ee376f3d187af327e88e8d4dad7a3438"
+  },
+  "source_digest": "6be9af0ad9d911e88be5acc0910b0922ee376f3d187af327e88e8d4dad7a3438",
+  "sources": {
+    "README.md": {
+      "sha256": "6be9af0ad9d911e88be5acc0910b0922ee376f3d187af327e88e8d4dad7a3438"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ n : ℕ, 3 ≤ n →\n  (Nat.ModEq (n ^ 2) (Nat.choose (2 * n - 1) (n - 1)) 1 ↔\n    (Nat.Prime n ∨ ∃ p : ℕ, Nat.Prime p ∧ n = p ^ 2 ∧\n      Nat.ModEq (p ^ 4) (Nat.choose (2 * p - 1) (p - 1)) 1))\n)\n",
+    "state": "preparing",
+    "target_digest": "e67f3118ddb2a388fb08770fe0470861bdf6ff24ee317045d38b111aa39998d4"
+  },
+  "target_id": "proposition"
+}
